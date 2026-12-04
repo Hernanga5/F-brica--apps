@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Mi App</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#e2e8f0;
+       display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;
+       padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+  button{font-size:1.2rem;padding:14px 28px;border:0;border-radius:12px;background:#38bdf8;color:#0f172a}
+</style>
+</head>
+<body>
+  <main>
+    <h1>Mi App</h1>
+    <p>Hecha sin PC: GitHub compila todo en la nube.</p>
+    <button id="b">Tocar</button>
+    <p id="n">0</p>
+  </main>
+<script>
+  let c=0;document.getElementById('b').onclick=()=>{document.getElementById('n').textContent=++c};
+  if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
